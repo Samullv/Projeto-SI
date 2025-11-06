@@ -85,16 +85,41 @@ void loop() {
 }
 
 void musica(){
-tone(BUZZER,700,1500);
-delay(500);
-noTone(BUZZER);
-tone(BUZZER,700,1500);
-delay(500);
-noTone(BUZZER);
-  tone(BUZZER,700,1500);
-delay(500);
-noTone(BUZZER);
- tone(BUZZER,700,1500);
-delay(500);
-noTone(BUZZER);
+  for (int i = 0; i < 3; i++) {
+
+    // parte 1: tom subindo
+    for (int freq = 600; freq <= 1200; freq += 20) {
+      tone(buzzerPin, freq);
+      delay(10);
+    }
+
+    // pausa curta
+    noTone(buzzerPin);
+    delay(100);
+
+    // parte 2: tom descendo
+    for (int freq = 1200; freq >= 600; freq -= 20) {
+      tone(buzzerPin, freq);
+      delay(10);
+    }
+
+    // pausa média
+    noTone(buzzerPin);
+    delay(300);
+
+    // parte 3: bipes rápidos
+    for (int j = 0; j < 4; j++) {
+      tone(buzzerPin, 1000);
+      delay(150);
+      noTone(buzzerPin);
+      delay(100);
+    }
+
+    // pausa entre cada ciclo
+    noTone(buzzerPin);
+    delay(1000);
+  }
+
+  // desliga o buzzer no final e para tudo
+  noTone(buzzerPin);
 }
