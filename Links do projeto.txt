@@ -1,0 +1,7 @@
+Links do projeto:
+
+Simulação Online:
+https://wokwi.com/projects/446866436479141889
+
+Link do Bot do telegram:
+https://t.me/Esp32segurancabot
